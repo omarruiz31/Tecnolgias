@@ -2,20 +2,19 @@ package main
 
 import "fmt"
 
-func main() {
-	fmt.Println(" ===== Entorno Real =====")
-
-	pasarelaReal := &AdaptadorMercadoPago{TokenAccess: "isanfiabsfoi"}
-	emisorReal := &AdaptadorTwilio{IdentificadorCuenta: "123"}
+func main(){
+	fmt.Println("================ Entorno Real ====================")
+	pasarelaReal := &AdaptadorMercadoPago{TokenAccess: "123456"}
+	emisorReal := &AdaptadorTwilio{IdentificadorCuenta: "54321"}
 
 	servicioReal := NuevoServicioPago(pasarelaReal, emisorReal)
-	_ = servicioReal.ProcesarPago("cahng@gmail.com", 1500)
+	_ = servicioReal.ProcesarPago("omar@gmail.com", 1500.00)
 
-	fmt.Println(" ===== Entorno Pruebas =====")
+	fmt.Println("================ Entorno de pruebas ===============")
 
-	pasarelaMock := &SimuladorPasarela{DebeFallar: false}
+	pasarelaMock := &SimuladorPasarela{DebeFallar: false}	
 	emisorMock := &SimuladorEmisor{}
 
-	servicioMock := NuevoServicioPago(pasarelaMock)
-
+	servicioMock := NuevoServicioPago(pasarelaMock, emisorMock)
+	_ = servicioMock.ProcesarPago("omar@gmail.com", 3000.00)
 }
